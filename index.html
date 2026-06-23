@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会议纪要机器人 · 授权</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#f5f6f8;margin:0;padding:24px;color:#1f2329}
+.card{max-width:520px;margin:24px auto;background:#fff;border-radius:14px;padding:28px 24px;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;font-size:20px}
+.sub{color:#646a73;font-size:14px;margin-bottom:20px}
+.code{font-size:15px;background:#f0f3ff;border:1px solid #d6e0ff;border-radius:10px;padding:14px;word-break:break-all;font-family:monospace;line-height:1.5}
+button{margin-top:16px;width:100%;padding:14px;font-size:16px;border:0;border-radius:10px;background:#3370ff;color:#fff;font-weight:600}
+.ok{color:#2ba471;font-weight:600;margin-top:12px;text-align:center;display:none}
+.step{margin-top:18px;color:#1f2329;font-size:15px;line-height:1.7}
+.err{color:#d83931}
+</style></head>
+<body>
+<div class="card">
+<h2>🔐 会议纪要机器人 · 授权</h2>
+<div class="sub">只差最后一步:把下面这串授权码发给机器人即可完成。</div>
+<div id="box">
+  <div class="code" id="code">读取中…</div>
+  <button onclick="cp()">📋 复制授权码</button>
+  <div class="ok" id="ok">✅ 已复制!现在回到飞书,把它发给「会议纪要」机器人</div>
+  <div class="step">① 点上面按钮复制授权码<br>② 回到飞书,打开「<b>光伦文化-会议纪要</b>」机器人<br>③ 把码<b>粘贴发送</b>给它 → 授权完成 ✅</div>
+</div>
+</div>
+<script>
+function qp(n){return new URLSearchParams(location.search).get(n)||""}
+var code=qp("code");
+var el=document.getElementById("code");
+if(code){el.textContent="GLAUTH:"+code}else{el.innerHTML='<span class="err">没拿到授权码,请重新点授权链接。</span>';document.querySelector("button").style.display="none"}
+function cp(){var t="GLAUTH:"+code;navigator.clipboard.writeText(t).then(function(){document.getElementById("ok").style.display="block"}).catch(function(){var r=document.createRange();r.selectNode(el);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy");document.getElementById("ok").style.display="block"})}
+</script>
+</body></html>
